@@ -1,0 +1,22 @@
+{
+  "name": "retro-database-learning",
+  "version": "1.0.0",
+  "description": "Lerning Databases with PGLite",
+  "license": "ISC",
+  "author": "klaus",
+  "type": "module",
+  "main": "index.js",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^11.3.0",
+      "onFail": "download"
+    }
+  },
+  "scripts": {
+    "dev": "node index.js"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.4.6"
+  }
+}
