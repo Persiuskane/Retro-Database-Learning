@@ -136,3 +136,34 @@
 -- GROUP BY year
 -- HAVING COUNT(year) > 1
 -- ORDER BY Car_Count;
+
+-- Chalanges 06
+-- SELECT brand,model,year FROM cars
+-- ORDER BY year
+-- LIMIT 5;
+
+-- Chalange 07
+-- SELECT color,COUNT(color) AS Color_count FROM cars
+-- WHERE sold IS FALSE
+-- GROUP BY color
+-- ORDER BY Color_count DESC
+-- LIMIT 5
+
+-- INSERT Reacords
+-- INSERT INTO cars(
+--     brand, model, year, price, color, condition, sold
+-- )VALUES(
+--     'Ford','Escort RS2000',1978,39000,'blue',4,false
+-- ),(
+--     'Ferrari', 'F355', 1997, 150000, 'green', 5, false
+-- );
+
+-- UPDATE Records
+-- UPDATE cars SET
+--     sold = TRUE
+-- WHERE brand = 'Bentley'
+-- AND model = 'T2'
+
+-- DELETE
+DELETE FROM cars
+WHERE condition = 0
