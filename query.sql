@@ -48,8 +48,91 @@
 -- OR color LIKE '%yellow%';
 
 -- Boolean use the is clause
-SELECT brand,model,color,year,condition,sold FROM cars
-WHERE (brand IN ('Ferrari','Ford','Chevrolet')
-OR color LIKE '%green%')
-AND condition > 0
-AND sold IS false;
+-- SELECT brand,model,color,year,condition,sold FROM cars
+-- WHERE (brand IN ('Ferrari','Ford','Chevrolet')
+-- OR color LIKE '%green%')
+-- AND condition > 0
+-- AND sold IS false;
+
+-- Chalange 01
+-- SELECT brand,model,color,price FROM cars
+-- WHERE color LIKE '%red%' 
+-- AND brand != 'Ferrari'
+-- AND sold IS false;
+
+-- Chalange 02
+-- SELECT brand,model,color,price FROM cars
+-- WHERE color NOT IN ('red','blue','white')
+-- AND brand NOT IN ('Bentley','Aston Martin','Jaguar')
+-- AND sold is false;
+
+-- Chalange 03
+-- SELECT brand,model,year,sold FROM cars
+-- WHERE((brand = 'Dodge' 
+-- AND year BETWEEN 1960 AND 1969)
+-- OR (brand IN ('Ford','Triumph') 
+-- AND year BETWEEN 1970 AND 1979))
+-- AND sold IS FALSE;
+
+-- ORDER BY (ASC IS Default)
+-- SELECT brand,model,price,condition,year FROM cars
+-- WHERE year BETWEEN 1960 AND 1990
+-- AND condition != 5
+-- ORDER BY condition DESC,price ASC;
+
+-- LIMIT
+-- SELECT brand,model,color,year FROM cars
+-- ORDER BY price DESC
+-- LIMIT 1;
+
+-- Aggregations (COUNT AND SUM)
+-- SELECT COUNT(*) AS Sold_Cars,SUM(price) AS Total_Earnings FROM cars
+-- WHERE sold IS TRUE;
+
+-- Aggregations (MAX, MIN, AVG)
+-- SELECT 
+--     MAX(price) AS Most_Expensive, 
+--     MIN(price) AS Least_Expensive,
+--     AVG(price) AS Avg_Expensive 
+-- FROM cars
+-- WHERE sold IS TRUE;
+
+-- GROUP BY
+-- SELECT
+--     condition,
+--     COUNT(condition)
+-- FROM cars
+-- GROUP BY condition;
+
+-- Chalange 04 (can use ROUND or FLOOR)
+-- SELECT 
+--     brand,
+--     COUNT(brand),
+--     ROUND(AVG(price)) AS AVG
+-- FROM cars
+-- WHERE sold is FALSE
+-- GROUP BY brand
+-- ORDER BY COUNT(brand)
+
+-- HAVING
+-- SELECT 
+--     brand,
+--     COUNT(brand),
+--     ROUND(AVG(price)) AS AVG
+-- FROM cars
+-- WHERE sold is FALSE
+-- GROUP BY brand
+-- HAVING COUNT(brand)>1
+-- ORDER BY COUNT(brand);
+
+-- Chalange 05
+-- SELECT
+--     year,
+--     COUNT(year) AS Car_Count,
+--     MAX(price),
+--     MIN(price)
+-- FROM cars
+-- WHERE sold IS FALSE
+-- GROUP BY year
+-- HAVING COUNT(year) > 1
+-- ORDER BY Car_Count;
